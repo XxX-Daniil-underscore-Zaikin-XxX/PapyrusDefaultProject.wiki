@@ -1,0 +1,49 @@
+Now that you've downloaded the dependencies, you can finally get started with this template.
+
+## Initialise your repository
+
+I would highly recommend clicking `Use this template` in GitHub and [cloning](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) it into a local folder.
+
+When all is said and done, you should have a fork of my template repository under your GitHub account and a copy on your local computer.
+
+Open it in VSCode. Check the Source Control tab to ensure you've initialized the repository (you can also run the command `git branch` on a terminal in the same directory), then go into the Papyrus tab. Ensure it's functional by descending the Skyrim SE/AE dropdowns until you find `HelloModQuestScript`.
+
+## Delete sample project
+
+Delete the `HelloWorldMod` and `HelloWorldModPatch` folders and `Source\Scripts\HelloModQuestScript.psc`. Make sure `Source\Scripts\skyrimse.ppj` remains!
+
+## Prepare VSCode
+
+Before you run any tasks, you want to change your default shell to Git Bash. You can find the instructions [here](https://stackoverflow.com/questions/44435697/change-the-default-terminal-in-visual-studio-code).
+
+## Change constants
+
+Before you begin, you must tell this project where to find all those tools you downloaded, as well as what it should call itself.
+
+Change the constants in `.vscode\settings.json` as per the comments. The `NAME`s can be anything, but the `PATH`s must point to where you installed the corresponding tools.
+
+Your next stop is `Source\Scripts\skyrimse.ppj`. Change the `Variables` as per the comments. If you use a mod manager other than Mod Organizer 2, set `modspath` to point to that mod manager's modlist instead. If (i.e. when) your scripts pull from other script sources, add them to the `.ppj` in the same format as the comment between `<Import>.</Import>` and `<Import>@gamepath\Data\Scripts\Source</Import>`; keep in mind that scripts lower on the list get overwritten by those higher.
+
+You can find more constants in `.github\workflows\build-release.yml`. Under `env`, change `ESP_NAMES` to mirror `settings.json` (although formatted differently) and `PROJECT_NAME` to something similar to `settings.json` but without spaces.
+
+The `PROJECT_NAME` from `settings.json` should also go into `moduleName` in `FOMOD Files\fomod\ModuleConfig.xml` and `Name` in `FOMOD Files\fomod\info.xml`. As for the rest of `info.xml`, you can fill it in with whatever strikes your fancy.
+
+## Update README
+
+Open `README.md` in your preferred text editor (you can even do this in GitHub itself) and replace it with a description of your mod. To refer back to this guide after you've deleted the `README`, go [here](https://github.com/XxX-Daniil-underscore-Zaikin-XxX/PapyrusDefaultProject/blob/main/README.md).
+
+## Enable GitHub Actions
+
+You can do this by going into the Actions tab in GitHub and simply clicking Enable. Then, go into the Build Release action and enable it as well.
+
+## Edit .gitignore
+
+I suggest editing the .gitignore file to keep as much sensitive information (which unfortunately includes your installation paths) away from prying eyes as possible.
+
+To the existing contents, add `*.ppj` on one line and `settings.json` on another.
+
+And that's it! You're ready to start working on your mod.
+
+### Update git for new .gitignore
+
+Git will continue to track updates in the files you've gitignored till you sternly tell it to back off. You can do this by opening the VSCode Git Bash terminal and using the command `git rm -r --cached .` (do not omit the dot at the end!).
