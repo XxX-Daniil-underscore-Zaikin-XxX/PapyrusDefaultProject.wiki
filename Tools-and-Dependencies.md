@@ -17,6 +17,7 @@ To make the most of VSCode, I'd recommend adding the following extensions:
  - GitLens
  - IntelliCode
  - Papyrus
+ - C#
 
 Don't be put off by GitLens's warnings about premium features - if your `git` repository is public, you can use everything for free.
 
@@ -69,3 +70,15 @@ First, download [this](https://github.com/XxX-Daniil-underscore-Zaikin-XxX/pyro/
 Next, open your VSCode extension storage. You'll usually find it under Users\\YourUsername\\.vscode\\extensions (e.g. C:\\Users\\YourUsername\\.vscode\extensions\\)
 
 Finally, open `joelday.papyrus-lang-vscode-3.2.0` and replace the contents of the `pyro` folder with the contents of what you just downloaded.
+
+# dotnet-script
+
+[dotnet-script](https://github.com/dotnet-script/dotnet-script) allows running C# code without the baggage of Solutions.
+
+## Why dotnet-script?
+
+Noggog's [Mutagen](https://github.com/Mutagen-Modding/Mutagen) is an extremely powerful library, and `dotnet-script` is a lightweight way to access that library. When used properly, it will save you an incredible amount of time.
+
+## Installation
+
+Follow the installation instructions on its [home page](https://github.com/dotnet-script/dotnet-script). Make sure you install all its requirements as well.
