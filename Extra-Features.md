@@ -36,6 +36,10 @@ This is run automatically when `Serialize project` is invoked.
 
 This runs `pyro` and `Serialize project`. This is the default build task - you can run it with `Ctrl+Shift+B`.
 
+## Run Mutagen scripts
+
+Runs the script contained in `main.csx`. It's invoked automatically whenever `Lint ESP` is invoked and, therefore, whenever `Serialize Project` is invoked.
+
 # GitHub Actions
 
 A nifty little script can be found in `.github\workflows\build-release.yml`. Its purpose is to automate building and publishing releases of this mod - every single time you commit a change, it outputs a completed, publishable package.
@@ -58,12 +62,28 @@ But for GitHub Actions, it's not that simple. Here's the rough procedure:
 4. Add all new downloads to the `Cache Script Sources` step.
 5. Add all the required Papyrus-containing directories in each of the downloads to the `--import` option in the `Run Caprica` step.
 
-This may seem complicated, but I implore you to put in the time and effort. A project with functional CI (e.g. GitHub Actions) is magnitudes easier to develop for than one without.
+This may seem not very easy, but I implore you to put in the time and effort. A project with functional CI (e.g. GitHub Actions) is magnitudes easier to develop for than one without.
 
 # FOMODs
 
-If you've ever been greeted with a pop-up window while you were installing your mod, that was likely the work of a FOMOD.
+If you've ever been greeted with a pop-up window while installing your mod, it was likely the work of a FOMOD.
 
-FOMODs are probably too complicated and too unnecessary to go over in this guide, but I have included a sample FOMOD you can peruse and build upon. You can also have a look at `build-release.yml` to see a rough process for packaging a mod in FOMOD format.
+FOMODs are probably too complicated and unnecessary to discuss in this guide, but I have included a sample FOMOD you can peruse and build upon. You can also look at `build-release.yml` to see a rough process for packaging a mod in FOMOD format.
 
 You can find out more about FOMODs [here](https://stepmodifications.org/wiki/Guide:FOMOD) and [here](https://fomod-docs.readthedocs.io/en/latest/tutorial.html). If you'd prefer a video, [this](https://www.youtube.com/watch?v=rr79YmimJW0) is a good one.
+
+# Mutagen
+
+You may notice a `main.csx` file in the root of this repository. It's a lightweight [`dotnet-script`](https://github.com/dotnet-script/dotnet-script) file that will allow you to leverage [Mutagen](https://github.com/Mutagen-Modding/Mutagen), a plugin editor library that's as fast as it's cool.
+
+This will allow you to create patches for your mod programmatically, solving common problems such as being forced to manually update each `.esp` every time you make a change in a shared record. Say, for instance, that you want to make an armor mod with a patch that'll change its model; for this patch, you can make a second `.esp` with the changed `.nif`, then use [Translation Masks](https://mutagen-modding.github.io/Mutagen/plugins/Translation-Masks/) in a script that'll copy everything besides the changed `.nif` from the original armor to the patch.
+
+I've included some sample operations in `main.csx` that should familiarize you with basic Mutagen concepts. I must emphasize that it's an incredibly powerful library - the example code doesn't even scratch the surface.
+
+There are two caveats, however.
+
+First, if you want to perform operations on more than just your mod, consider using [Spriggit](https://github.com/Mutagen-Modding/Spriggit) instead. It's a purpose-built tool, and its purpose is to use Mutagen on entire load orders. In every case I can think of, it would serve you better than finding workarounds to access the other mods from the script.
+
+Second, you must construct your script so that running it several times will produce the same effect as running it once; this is because I've set VSCode up to automatically run this script whenever you Serialize your `.esp`.
+
+I'll give an example: say you've written an armor mod, and you've decided to put your name at the end of each armor's `EditorID`. You may choose to accomplish this by looping through each armor in `MyCoolArmorMod.esp`, doing something like `armor.EditorID += "MyName`, then writing to `MyCoolArmorMod.esp`. This would be a mistake - every time the script is run, all armors would get a `MyName`, so quite quickly, you will find that `MyCoolArmorMod.esp` is filled with armors like `MyCoolArmorMyNameMyNameMyNameMyName`. A more correct way of writing the script would be to check if the armor already has `MyName` appended, e.g. by `armor.EditorID.Contains(MyName)` or `Regex.Matches(armor.EditorID, "MyName$")`, before appending `MyName`.
