@@ -36,6 +36,10 @@ Open `README.md` in your preferred text editor (you can even do this in GitHub i
 
 You can do this by going into the Actions tab in GitHub and simply clicking Enable. Then, go into the Build Release action and enable it as well.
 
+## (Optional) Disable Mutagen scripts
+
+If your plugin won't benefit from Mutagen scripts — or you just want to stop them from running automatically — you should go into `tasks.json` and remove `Run Mutagen Scripts` from the `Lint ESP` task's `dependsOn`. If you're certain you won't need them later, also delete `main.csx` and `omnisharp.csx`.
+
 ## Edit .gitignore
 
 I suggest editing the .gitignore file to keep as much sensitive information (which unfortunately includes your installation paths) away from prying eyes as possible.
