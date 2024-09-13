@@ -38,7 +38,7 @@ This runs `pyro` and `Serialize project`. This is the default build task - you c
 
 ## Run Mutagen scripts
 
-Runs the script contained in `main.csx`. It's invoked automatically whenever `Lint ESP` is invoked and, therefore, whenever `Serialize Project` is invoked.
+Runs the script contained in `main.csx`. It's invoked automatically whenever `Lint ESP` is invoked and, therefore, whenever `Serialize Project` is invoked. If you don't plan on using these scripts, you can stop them from running by deleting `Run Mutagen scripts` from `Lint ESP`'s `dependsOn`.
 
 # GitHub Actions
 
