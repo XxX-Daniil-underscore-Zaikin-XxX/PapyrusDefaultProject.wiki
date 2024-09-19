@@ -63,13 +63,15 @@ Pyro is an incremental build tool for Papyrus. In layman's terms, it lets the co
 
 ## Installation
 
-This will be more involved than the other installations. Now, the Papyrus extension for VSCode already has a bundled Pyro installation, but it's an older version, and it doesn't quite work with Caprica. It must be replaced.
+This will be more involved than the other installations. The Papyrus extension for VSCode already has a bundled Pyro installation, but it's an older version that doesn't quite work with Caprica. It must be replaced.
 
 First, download [this](https://github.com/XxX-Daniil-underscore-Zaikin-XxX/pyro/actions/runs/10465455857/artifacts/1830685822) version of Pyro.
 
-Next, open your VSCode extension storage. You'll usually find it under Users\\YourUsername\\.vscode\\extensions (e.g. C:\\Users\\YourUsername\\.vscode\extensions\\)
+Next, open your VSCode extension storage. You'll usually find it under `Users\\YourUsername\\.vscode\\extensions` (e.g. `C:\\Users\\YourUsername\\.vscode\extensions\\`)
 
-Finally, open `joelday.papyrus-lang-vscode-3.2.0` and replace the contents of the `pyro` folder with the contents of what you just downloaded.
+Inside it, open `joelday.papyrus-lang-vscode-3.2.0` (or something very similar - the numbers at the end may be different) and replace the contents of the `pyro` folder with what you just downloaded.
+
+There is one final step. To download from GitHub, you must first create a [GitHub access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens). Then, find your Pyro installation within the Extension (where you previously installed it), and create a new file called `.secrets` without an extension. Fill it in as per the instructions [here](https://wiki.fireundubh.com/pyro/remotes).
 
 # dotnet-script
 
