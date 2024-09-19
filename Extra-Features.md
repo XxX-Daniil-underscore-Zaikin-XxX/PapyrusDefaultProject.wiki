@@ -50,19 +50,13 @@ You can read more about them [here](https://docs.github.com/en/actions)
 
 ### VSCode Papyrus Extension
 
-This is a wonderful tool that drags Papyrus kicking and screaming into the age of modern IDEs. It's got autocomplete, error highlighting, and much more. You can even Ctrl-Click on symbols to view their definitions.
+This is a wonderful tool that drags Papyrus kicking and screaming into the age of modern IDEs. It's got autocomplete, error highlighting, and much more. You can even Ctrl-Click on symbols to view their definitions. You can download it straight from the Extension marketplace, but I would highly recommend [this release](https://github.com/XxX-Daniil-underscore-Zaikin-XxX/papyrus-lang/releases/tag/temp-release) instead - it'll allow you to use remotes in your `.ppj` alongside the Extension.
 
-It does come with a caveat: Papyrus, as you may know, requires all parent scripts to be present for compilation. If you use Creation Kit, this is a non-issue since your Mod Organizer will load all scripts from all your mods at once. In VSCode, however, you must tell the Papyrus extension exactly where to find every last script. On your local computer, this is as simple as adding lines to `Source\Scripts\skyrimse.ppj` to point to the folders which contain scripts you want to inherit from.
+As with the Creation Kit, it does come with a caveat. You may know that Papyrus requires all parent scripts to be present for compilation. The solution for the Creation Kit is quite simple: download all the mods, load them into Mod Organizer, and launch it. As for the other developers? Just assume they'll figure out which mods you rely upon and download them as necessary.
 
-But for GitHub Actions, it's not that simple. Here's the rough procedure:
+While you can do the same with VSCode (i.e. run it through Mod Organizer), you also have a far better option - the `.ppj`. With a `.ppj`, you can import scripts outside Skyrim's `Data` folder for compilation. The first upside is that you can compile scripts without the Mod Organizer. The second is that you can leverage the VSCode Extension's incredible features. The third is that your mod becomes far more accessible to other developers - with a proper setup, they can clone your repo and start coding in less than a minute.
 
-1. Find where you can download the parent scripts without an account. A `git` repository works best. *Note that these parent scripts do not have to be functional for your code to compile - they just need to have definitions for everything that's used in your code. You can check the included build script for an example.*
-2. For the scripts you can't find, use the [Papyrus Headliner](https://github.com/IHateMyKite/PapyrusSourceHeadliner) to remove their code, then put them into a separate repository. An example of such a repository can be found [here](https://github.com/IHateMyKite/PAPYRUS).
-3. Copy the `Checkout Papyrus Sources` build step for every new download in steps 1 and 2. `build-release.yml` should include a rough template to follow.
-4. Add all new downloads to the `Cache Script Sources` step.
-5. Add all the required Papyrus-containing directories in each of the downloads to the `--import` option in the `Run Caprica` step.
-
-This may seem not very easy, but I implore you to put in the time and effort. A project with functional CI (e.g. GitHub Actions) is magnitudes easier to develop for than one without.
+Importing scripts already downloaded to your computer is as simple as adding their paths to `Source\Scripts\skyrimse.ppj`. But a far better way is to include [remotes](https://wiki.fireundubh.com/pyro/remotes). Pyro automatically downloads the scripts in these URLs when you compile your code, and the Extension looks at those downloads as if they were normal imports. This makes contributing to your mod quick and simple, and also allows GitHub to automatically compile your code whenever you push a commit.
 
 # FOMODs
 
