@@ -48,7 +48,7 @@ Every night it also publishes such a package to your repository's [releases](htt
 
 You can read more about them [here](https://docs.github.com/en/actions)
 
-### VSCode Papyrus Extension
+# VSCode Papyrus Extension
 
 This is a wonderful tool that drags Papyrus kicking and screaming into the age of modern IDEs. It's got autocomplete, error highlighting, and much more. You can even Ctrl-Click on symbols to view their definitions. You can download it straight from the Extension marketplace, but I would highly recommend [this release](https://github.com/XxX-Daniil-underscore-Zaikin-XxX/papyrus-lang/releases/tag/temp-release) instead - it'll allow you to use remotes in your `.ppj` alongside the Extension.
 
