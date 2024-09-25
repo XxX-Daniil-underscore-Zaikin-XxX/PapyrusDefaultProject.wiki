@@ -1,4 +1,5 @@
-Now that you've downloaded the dependencies, you can finally get started with this template.
+> [!IMPORTANT]
+> Before you start, you must first install all the [Tools and Dependencies](Tools and Dependencies)
 
 ## Initialise your repository
 
