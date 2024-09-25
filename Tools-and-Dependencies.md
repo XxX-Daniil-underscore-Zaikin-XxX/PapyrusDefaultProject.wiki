@@ -1,6 +1,7 @@
 I'll assume that some people may not be familiar with coding, so I tailored this guide as such.
 
-If you need help with any of the instructions here, Google is your best friend. It can take you surprisingly far. Alternatively, you can [make a new issue](https://github.com/XxX-Daniil-underscore-Zaikin-XxX/PapyrusDefaultProject/issues/new).
+> [!TIP]
+> If you need help with any of the instructions here, Google is your best friend. It can take you surprisingly far. Alternatively, you can [make a new issue](https://github.com/XxX-Daniil-underscore-Zaikin-XxX/PapyrusDefaultProject/issues/new).
 
 # VSCode
 
