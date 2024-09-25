@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> Before you start, you must first install all the [Tools and Dependencies](https://github.com/XxX-Daniil-underscore-Zaikin-XxX/PapyrusDefaultProject/wiki/Tools-and-Dependencies)
+> Before you start, you must first install all [Tools and Dependencies](https://github.com/XxX-Daniil-underscore-Zaikin-XxX/PapyrusDefaultProject/wiki/Tools-and-Dependencies)
 
 ## Initialise your repository
 
