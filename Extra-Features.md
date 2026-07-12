@@ -76,7 +76,7 @@ I've included some sample operations in `main.csx` that should familiarize you w
 
 There are two caveats, however.
 
-First, if you want to perform operations on more than just your mod, consider using [Spriggit](https://github.com/Mutagen-Modding/Spriggit) instead. It's a purpose-built tool, and its purpose is to use Mutagen on entire load orders. In every case I can think of, it would serve you better than finding workarounds to access the other mods from the script.
+First, if you want to perform operations on more than just your mod, consider using [Synthesis](https://github.com/mutagen-modding/Synthesis) instead. It's a purpose-built tool, and its purpose is to use Mutagen on entire load orders. In every case I can think of, it would serve you better than finding workarounds to access the other mods from the script.
 
 Second, you must construct your script so that running it several times will produce the same effect as running it once; this is because I've set VSCode up to automatically run this script whenever you Serialize your `.esp`.
 
